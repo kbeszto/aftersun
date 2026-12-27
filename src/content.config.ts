@@ -3,6 +3,17 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 /**
+ * A key left blank in frontmatter (`summary:` with nothing after it) parses as
+ * YAML null, which a plain `.optional()` rejects. These treat blank as "not
+ * set", so you can leave a field empty while you decide what goes in it.
+ */
+const blankAsUnset = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((v) => (v === null || v === '' ? undefined : v), schema);
+
+const optionalText = () => blankAsUnset(z.string().optional());
+const optionalNumber = () => blankAsUnset(z.number().optional());
+
+/**
  * Fields every entry has, in every section.
  *
  * `title` and `date` are required; everything else is optional, so you can
@@ -13,14 +24,14 @@ const base = {
   /** YYYY-MM-DD in frontmatter. */
   date: z.coerce.date(),
   /** One-line teaser shown in lists and RSS. Falls back to nothing. */
-  summary: z.string().optional(),
+  summary: optionalText(),
   tags: z.array(z.string()).default([]),
   /** Set `draft: true` to keep it out of the built site. */
   draft: z.boolean().default(false),
 };
 
 /** A 0–5 rating, halves allowed: 3.5 is fine. */
-const rating = z.number().min(0).max(5).optional();
+const rating = blankAsUnset(z.number().min(0).max(5).optional());
 
 /** Points the loader at src/content/<dir>/**.md(x) */
 const md = (dir: string) => glob({ pattern: '**/*.{md,mdx}', base: `./src/content/${dir}` });
@@ -35,8 +46,8 @@ const films = defineCollection({
   schema: z.object({
     ...base,
     /** Release year of the film. */
-    year: z.number().optional(),
-    director: z.string().optional(),
+    year: optionalNumber(),
+    director: optionalText(),
     rating,
     rewatch: z.boolean().default(false),
   }),
@@ -46,10 +57,10 @@ const tv = defineCollection({
   loader: md('tv'),
   schema: z.object({
     ...base,
-    year: z.number().optional(),
-    creator: z.string().optional(),
+    year: optionalNumber(),
+    creator: optionalText(),
     /** e.g. "Season 2" or "S1–S3" */
-    season: z.string().optional(),
+    season: optionalText(),
     rating,
     status: z.enum(['watching', 'finished', 'abandoned']).optional(),
   }),
@@ -59,11 +70,11 @@ const music = defineCollection({
   loader: md('music'),
   schema: z.object({
     ...base,
-    artist: z.string().optional(),
-    year: z.number().optional(),
+    artist: optionalText(),
+    year: optionalNumber(),
     rating,
     /** e.g. "LP", "streaming", "cassette" */
-    format: z.string().optional(),
+    format: optionalText(),
   }),
 });
 
@@ -77,13 +88,13 @@ const photos = defineCollection({
   schema: ({ image }) =>
     z.object({
       ...base,
-      location: z.string().optional(),
+      location: optionalText(),
       images: z
         .array(
           z.object({
             src: image(),
             alt: z.string(),
-            caption: z.string().optional(),
+            caption: optionalText(),
           }),
         )
         .default([]),
