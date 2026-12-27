@@ -22,7 +22,7 @@ export interface Section {
   inNav: boolean;
 }
 
-// Changing sections requires updating the `SectionId` type above, and adding a collection in content.config.ts and a folder in src/content/.
+// Changing section names requires updating the `SectionId` type above, and adding a collection in content.config.ts and a folder in src/content/.
 
 export const SECTIONS: Section[] = [
   {

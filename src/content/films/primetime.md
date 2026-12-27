@@ -1,5 +1,5 @@
 ---
-title: Primtime
+title: Primetime
 date: 2026-10-14
 year: 2026
 director: Lance Oppenheim
