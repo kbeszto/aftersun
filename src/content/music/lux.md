@@ -1,7 +1,13 @@
 ---
-title: Lux
-date: 2026-12-27
-draft: true
+title: LUX
+date: 2025-11-07
+artist: ROSALÍA
+year: 2025
+rating: 5
+summary: Pure work of art
+tags: [latin, orchestral, flamenco, pop, on-repeat]
 ---
 
-Placeholder — nothing written yet. Remove `draft: true` to publish it.
+Favourite Song(s): Reliqua, Magnolias, Sauvignon Blanc
+
+

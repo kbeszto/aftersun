@@ -1,7 +1,9 @@
 ---
 title: Club Kid
 date: 2026-12-27
-draft: true
+year: 2026
+director: Jordan Firstman
+rating: 4.5
+summary: A washed-up party promoter gets a second chance at growing up
+tags: [fun, heartfelt, queer-joy]
 ---
-
-Placeholder — nothing written yet. Remove `draft: true` to publish it.

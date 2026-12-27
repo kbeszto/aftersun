@@ -6,7 +6,7 @@
  * src/content/, and an entry here. Routing, nav, the homepage feed and
  * RSS all pick it up automatically.
  */
-export type SectionId = 'thoughts' | 'films' | 'tv' | 'music' | 'photos';
+export type SectionId = 'thoughts' | 'films' | 'tv' | 'music' | 'photos' | 'lists';
 
 export interface Section {
   id: SectionId;
@@ -63,6 +63,14 @@ export const SECTIONS: Section[] = [
     label: 'Photos',
     singular: 'Roll',
     blurb: 'Things I pointed a camera at.',
+    inNav: true,
+  },
+  {
+    id: 'lists',
+    slug: 'lists',
+    label: 'Lists',
+    singular: 'List',
+    blurb: 'Collections of things I like.',
     inNav: true,
   },
 ];
